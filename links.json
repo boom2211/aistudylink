@@ -214,5 +214,13 @@
     "source": "Krocean",
     "url": "https://krocean.github.io/ppt-html-100-decks/",
     "added": "2026-12-18"
+  },
+  {
+    "category": "Claude Code 활용",
+    "title": "ppt-html — 웹 페이지가 파워포인트 슬라이드 쇼 안에서 그대로 움직이는 AI 스킬",
+    "description": "AI(Claude Code·Codex·Gemini CLI)에게 \"눌러 볼 수 있는 발표 자료로 만들어 줘\"라고 말하면, 스크롤·애니메이션·3D·입력창까지 되는 HTML 장이 들어간 .pptm 파일이 나오는 스킬. Claude Code는 설치 한 줄(/plugin install ppt-html --marketplace Krocean/PPHTML-BD), 발표 중에도 말로 바로 수정 가능.",
+    "source": "Krocean",
+    "url": "https://github.com/Krocean/PPHTML-BD",
+    "added": "2026-12-18"
   }
 ]
