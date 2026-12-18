@@ -190,5 +190,29 @@
     "source": "HANIEE_IM",
     "url": "https://hani.nioh.cloud/guides/claude-code-site-effects",
     "added": "2026-12-08"
+  },
+  {
+    "category": "Claude Code 활용",
+    "title": "클로드에 붙여 쓰는 미친 도구 — agent-desktop",
+    "description": "버셀이 무료 오픈소스로 공개한 agent-desktop으로 Claude Code 등 AI 에이전트가 마우스 대신 버튼·입력칸을 직접 눌러 맥·윈도우·리눅스 앱을 조작하게 하는 CLI·스킬 소개.",
+    "source": "잔재미코딩(DaveLee)",
+    "url": "https://www.youtube.com/shorts/luEhiMTWlW8",
+    "added": "2026-12-18"
+  },
+  {
+    "category": "AI 도구 가이드",
+    "title": "용어를 몰라도 AI에게 정확히 일 시키는 법 — 메모장 7줄",
+    "description": "스트리머 xQc가 오픈AI·Grok Bot 엔지니어와 한 시간 넘게 통화하며 받아 적은, 전문용어 몰라도 AI에게 정확히 일 시키는 법 7줄을 한국어 자막으로 정리한 영상.",
+    "source": "AgentOS",
+    "url": "https://www.youtube.com/watch?v=X7fSaiqFmyM",
+    "added": "2026-12-18"
+  },
+  {
+    "category": "AI 자료 모음",
+    "title": "ppt-html 예제 덱 100 — 장르별 발표 자료 100가지",
+    "description": "발표 장르 100가지를 하나씩, HTML이 슬라이드 쇼 안에서 그대로 움직이는 PPT 예제로 만든 모음. 카드를 누르면 브라우저에서 바로 넘겨 보고, 마음에 드는 덱은 PowerPoint 파일로도 받을 수 있음.",
+    "source": "Krocean",
+    "url": "https://krocean.github.io/ppt-html-100-decks/",
+    "added": "2026-12-18"
   }
 ]
