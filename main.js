@@ -51,30 +51,18 @@ function noWidow(text) {
   return i > 0 ? `${escapeHtml(str.slice(0, i))}&nbsp;${escapeHtml(str.slice(i + 1))}` : escapeHtml(str);
 }
 
-// added('YYYY-MM-DD')를 오늘 기준 섹션 이름으로 바꾼다: 오늘 → 어제 → 이번 주 → 이번 달 → 'YYYY년 M월'
-function groupLabelOf(addedStr, today, weekStart) {
+// added('YYYY-MM-DD')를 'YYYY년 M월 D일' 섹션 이름으로 바꾼다
+function groupLabelOf(addedStr) {
   if (!addedStr) return '날짜 미상';
   const [y, m, d] = addedStr.split('-').map(Number);
-  const date = new Date(y, m - 1, d);
-  const diffDays = Math.round((today - date) / 86400000);
-  if (diffDays <= 0) return '오늘';
-  if (diffDays === 1) return '어제';
-  if (date >= weekStart) return '이번 주';
-  if (date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth()) return '이번 달';
-  return `${date.getFullYear()}년 ${date.getMonth() + 1}월`;
+  return `${y}년 ${m}월 ${d}일`;
 }
 
-// items는 이미 added 내림차순이라, 같은 라벨끼리는 항상 이어져 있다 → 한 번만 훑으며 묶는다
+// items는 이미 added 내림차순이라, 같은 날짜끼리는 항상 이어져 있다 → 한 번만 훑으며 묶는다
 function groupByDate(items) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const mondayOffset = today.getDay() === 0 ? 6 : today.getDay() - 1;
-  const weekStart = new Date(today);
-  weekStart.setDate(today.getDate() - mondayOffset);
-
   const groups = [];
   for (const l of items) {
-    const label = groupLabelOf(l.added, today, weekStart);
+    const label = groupLabelOf(l.added);
     const last = groups[groups.length - 1];
     if (last && last[0] === label) last[1].push(l);
     else groups.push([label, [l]]);
