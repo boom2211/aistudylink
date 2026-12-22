@@ -2,10 +2,9 @@
 
 인스타 인플루언서들이 공유한 AI 공부 링크를 카테고리 탭으로 정리한 정적 사이트.
 
-- 사이트: https://product-builder-lecture-9hk.pages.dev
-  (주의: `product-builder-lecture.pages.dev`는 다른 사람 사이트)
-- GitHub: `boom2211/product-builder-lecture` (main). **push하면 Cloudflare Pages가 자동 배포.**
-- 배포 후 확인: `gh api repos/boom2211/product-builder-lecture/commits/<sha>/check-runs` 가 success인지, 사이트에 반영됐는지.
+- 사이트: https://aistudylink.pages.dev
+- GitHub: `boom2211/aistudylink` (main, 2026-12-22에 `product-builder-lecture`에서 이름 변경). **push하면 Cloudflare Pages가 자동 배포.**
+- 배포 후 확인: `gh api repos/boom2211/aistudylink/commits/<sha>/check-runs` 가 success인지, 사이트에 반영됐는지.
 
 ## 사용자 선호
 
