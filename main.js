@@ -5,6 +5,8 @@ const totalEl = document.getElementById('total');
 const catTotalEl = document.getElementById('catTotal');
 const readoutEl = document.getElementById('readout');
 const listTitleEl = document.getElementById('listTitle');
+const searchEl = document.getElementById('search');
+const searchClearEl = document.getElementById('searchClear');
 const heroEl = document.getElementById('hero');
 const depthEl = document.getElementById('depth');
 
@@ -24,6 +26,13 @@ const DEFAULT_STYLE = { icon: '🔗', color: 'teal' };
 
 let links = [];
 let current = '전체';
+let query = '';
+
+// title·description·source·category 중 하나라도 검색어를 포함하면 매치
+function matchesQuery(l, q) {
+  const hay = `${l.title} ${l.description} ${l.source || ''} ${l.category}`.toLowerCase();
+  return hay.includes(q);
+}
 
 function styleOf(category) {
   return CATEGORY_STYLE[category] || DEFAULT_STYLE;
@@ -62,12 +71,17 @@ function renderTabs() {
 }
 
 function renderList() {
-  const items = current === '전체' ? links : links.filter((l) => l.category === current);
+  const q = query.trim().toLowerCase();
+  let items = current === '전체' ? links : links.filter((l) => l.category === current);
+  if (q) items = items.filter((l) => matchesQuery(l, q));
+
   countEl.textContent = String(items.length).padStart(2, '0');
-  listTitleEl.textContent = current === '전체' ? '전체 링크' : current;
+  listTitleEl.textContent = q
+    ? `“${query.trim()}” 검색 결과`
+    : (current === '전체' ? '전체 링크' : current);
 
   if (!items.length) {
-    listEl.innerHTML = '<p class="empty">아직 정리된 링크가 없어요.</p>';
+    listEl.innerHTML = `<p class="empty">${q ? '검색 결과가 없어요.' : '아직 정리된 링크가 없어요.'}</p>`;
     return;
   }
 
@@ -158,6 +172,20 @@ function countUp(el, target) {
   };
   requestAnimationFrame(step);
 }
+
+searchEl.addEventListener('input', () => {
+  query = searchEl.value;
+  searchClearEl.hidden = !query;
+  renderList();
+});
+
+searchClearEl.addEventListener('click', () => {
+  query = '';
+  searchEl.value = '';
+  searchClearEl.hidden = true;
+  renderList();
+  searchEl.focus();
+});
 
 tabsEl.addEventListener('click', (e) => {
   const tab = e.target.closest('.tab');
