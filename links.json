@@ -222,5 +222,77 @@
     "source": "Krocean",
     "url": "https://github.com/Krocean/PPHTML-BD",
     "added": "2026-12-18"
+  },
+  {
+    "category": "영상 편집·생성",
+    "title": "AI 캐릭터 제작 가이드 — 얼굴 일관성 유지하는 캐릭터 시트",
+    "description": "장면이 바뀌어도 캐릭터 얼굴이 흐트러지지 않게, 회색 배경 전신컷에서 얼굴을 크롭해 ChatGPT로 캐릭터 시트를 뽑는 법.",
+    "source": "모아AI",
+    "url": "https://www.youtube.com/watch?v=uL57WgZbToQ",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "Claude Code 활용",
+    "title": "클로드 개발 리드가 알려주는 지시법 5가지",
+    "description": "앤트로픽 클로드 코드 리드 펠릭스 리제버그의 Slush 2026 강연 28분을 9분으로 줄여, '고쳐줘' 대신 쓰는 지시법 5가지를 한국어 자막으로 정리.",
+    "source": "원장코딩",
+    "url": "https://www.youtube.com/watch?v=qMaY2YdrClU",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "AI 도구 가이드",
+    "title": "AI 비서 피클 활용 예시",
+    "description": "전화까지 대신 걸어주는 AI 비서 앱 피클의 사용 후기와 개인정보 보호 구조, 초대 링크를 정리한 노션 페이지.",
+    "source": "5시요정",
+    "url": "https://app.notion.com/p/5-AI-4374bf868885811d942cea57daee1c5b",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "AI 도구 가이드",
+    "title": "AI 디자인 수정 프롬프트 5가지",
+    "description": "포스터에서 장식이 제품보다 튀거나 배색이 촌스러울 때 등 자주 겪는 디자인 문제 5가지를 그대로 복사해 쓰는 AI 이미지 수정 프롬프트로 정리.",
+    "source": "그리미아트",
+    "url": "https://sudden-goal-605.notion.site/AI-5-43cddb189ada810aa529d0430fffdea7",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "영상 편집·생성",
+    "title": "클로드 영상 도구 5개 — 설치본과 사용법",
+    "description": "클로드가 영상을 재생 못 하는 한계를 넘도록, 영상을 찾고(Agent Reach)·받고(yt-dlp)·장면으로 바꾸고(Watch)·소리를 듣고(earshot)·새로 만드는(OpenMontage) 5개 오픈소스 도구의 설치법과 사용법 정리.",
+    "source": "비니부엉",
+    "url": "https://drive.google.com/file/d/1QNg2ApHP3dVju5uSeZ3Ix8MOnZkKkj2J/view",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "AI 자료 모음",
+    "title": "연기우 특별선물함",
+    "description": "클로드 프롬프트 36+5, 완전한 Claude 마스터 가이드 100단계, 무료 AI 툴 모음 등 16가지 자료를 한 번에 모아 둔 선물함 페이지.",
+    "source": "연기우",
+    "url": "https://app.notion.com/p/yeongiu/378fec6d90d28070a4cbf33bf8733f02",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "영상 편집·생성",
+    "title": "내 스타일대로 클로드로 릴스 편집: 입문 가이드",
+    "description": "FFmpeg·Whisper 등을 클로드에 설치한 뒤 편집규칙.md로 내 스타일을 학습시키고, 레퍼런스 영상과 촬영본만 주면 릴스를 자동 편집하게 하는 입문 가이드.",
+    "source": "onji.lab",
+    "url": "https://onji-lab.vercel.app/guides/claude-reel-edit/",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "릴스 기획·분석",
+    "title": "인스타 뮤즈 AI 기능 12종",
+    "description": "인스타그램에 기본 탑재된 뮤즈 AI로 계정 분석·해외 밈 수집·성과 분석·자동 DM까지 할 수 있는 12가지 기능과 세팅 순서, 그대로 보낼 말을 정리.",
+    "source": "PD 으상",
+    "url": "https://app.notion.com/p/AI-12-436aeb16a8ef815a8825dfc5f2f25a8f",
+    "added": "2026-12-22"
+  },
+  {
+    "category": "Claude Code 활용",
+    "title": "애플 디자인 스킬 3가지 — HIG·WWDC 모션·리퀴드 글래스",
+    "description": "클로드 코드가 애플 HIG 123페이지 규칙과 WWDC 모션, 리퀴드 글래스 효과를 따라 화면을 만들게 하는 비공식 스킬 3개의 설치와 리뷰받는 법.",
+    "source": "@unprompted.note",
+    "url": "https://keptarkiv.github.io/guides/p006/",
+    "added": "2026-12-22"
   }
 ]
