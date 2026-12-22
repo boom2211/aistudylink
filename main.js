@@ -51,6 +51,55 @@ function noWidow(text) {
   return i > 0 ? `${escapeHtml(str.slice(0, i))}&nbsp;${escapeHtml(str.slice(i + 1))}` : escapeHtml(str);
 }
 
+// added('YYYY-MM-DD')를 오늘 기준 섹션 이름으로 바꾼다: 오늘 → 어제 → 이번 주 → 이번 달 → 'YYYY년 M월'
+function groupLabelOf(addedStr, today, weekStart) {
+  if (!addedStr) return '날짜 미상';
+  const [y, m, d] = addedStr.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  const diffDays = Math.round((today - date) / 86400000);
+  if (diffDays <= 0) return '오늘';
+  if (diffDays === 1) return '어제';
+  if (date >= weekStart) return '이번 주';
+  if (date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth()) return '이번 달';
+  return `${date.getFullYear()}년 ${date.getMonth() + 1}월`;
+}
+
+// items는 이미 added 내림차순이라, 같은 라벨끼리는 항상 이어져 있다 → 한 번만 훑으며 묶는다
+function groupByDate(items) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const mondayOffset = today.getDay() === 0 ? 6 : today.getDay() - 1;
+  const weekStart = new Date(today);
+  weekStart.setDate(today.getDate() - mondayOffset);
+
+  const groups = [];
+  for (const l of items) {
+    const label = groupLabelOf(l.added, today, weekStart);
+    const last = groups[groups.length - 1];
+    if (last && last[0] === label) last[1].push(l);
+    else groups.push([label, [l]]);
+  }
+  return groups;
+}
+
+function cardHtml(l, delayIndex) {
+  return `
+    <a class="card reveal c-${styleOf(l.category).color}" style="--delay:${(delayIndex % 3) * 0.08}s"
+       href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="card-top">
+        <span class="card-tag"><span class="tab-dot" aria-hidden="true"></span>${escapeHtml(l.category)}</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </div>
+      <h3 class="card-title">${noWidow(l.title)}</h3>
+      <p class="card-desc">${noWidow(l.description)}</p>
+      <div class="card-meta mono">
+        <span>${escapeHtml(l.source || new URL(l.url).hostname.replace(/^www\./, ''))}</span>
+        ${l.added ? `<time datetime="${escapeHtml(l.added)}">${escapeHtml(l.added.replace(/-/g, '.'))}</time>` : ''}
+      </div>
+    </a>
+  `;
+}
+
 function categoriesOf(items) {
   // CATEGORY_STYLE에 적힌 순서를 우선, 나머지는 처음 등장한 순서대로
   const known = Object.keys(CATEGORY_STYLE);
@@ -81,25 +130,29 @@ function renderList() {
     : (current === '전체' ? '전체 링크' : current);
 
   if (!items.length) {
+    listEl.classList.remove('grid', 'grouped-list');
     listEl.innerHTML = `<p class="empty">${q ? '검색 결과가 없어요.' : '아직 정리된 링크가 없어요.'}</p>`;
     return;
   }
 
-  listEl.innerHTML = items.map((l, i) => `
-    <a class="card reveal c-${styleOf(l.category).color}" style="--delay:${(i % 3) * 0.08}s"
-       href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
-      <div class="card-top">
-        <span class="card-tag"><span class="tab-dot" aria-hidden="true"></span>${escapeHtml(l.category)}</span>
-        <span class="card-arrow" aria-hidden="true">↗</span>
+  // '전체' 탭 + 검색 중이 아닐 때만 added 날짜로 섹션을 나눠 보여준다
+  const shouldGroup = current === '전체' && !q;
+
+  if (shouldGroup) {
+    listEl.classList.remove('grid');
+    listEl.classList.add('grouped-list');
+    let i = 0;
+    listEl.innerHTML = groupByDate(items).map(([label, groupItems]) => `
+      <div class="date-group reveal">
+        <div class="date-heading mono"><span>${escapeHtml(label)}</span><span class="date-heading-count">${groupItems.length}</span></div>
+        <div class="grid">${groupItems.map((l) => cardHtml(l, i++)).join('')}</div>
       </div>
-      <h3 class="card-title">${noWidow(l.title)}</h3>
-      <p class="card-desc">${noWidow(l.description)}</p>
-      <div class="card-meta mono">
-        <span>${escapeHtml(l.source || new URL(l.url).hostname.replace(/^www\./, ''))}</span>
-        ${l.added ? `<time datetime="${escapeHtml(l.added)}">${escapeHtml(l.added.replace(/-/g, '.'))}</time>` : ''}
-      </div>
-    </a>
-  `).join('');
+    `).join('');
+  } else {
+    listEl.classList.remove('grouped-list');
+    listEl.classList.add('grid');
+    listEl.innerHTML = items.map((l, i) => cardHtml(l, i)).join('');
+  }
 
   observeReveals();
 }

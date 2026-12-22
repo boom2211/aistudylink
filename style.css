@@ -537,6 +537,34 @@ body {
   background: color-mix(in srgb, var(--cat) 14%, transparent);
 }
 
+/* '전체' 탭에서 added 날짜로 묶은 섹션 */
+.date-group + .date-group {
+  margin-top: 40px;
+}
+
+.date-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.date-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.date-heading-count {
+  font-size: 11px;
+  color: var(--faint);
+}
+
 /* 카드: 마우스 위치(--mx, --my)를 따라 카테고리 색 빛이 번진다 */
 .grid {
   display: grid;
